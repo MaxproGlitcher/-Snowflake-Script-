@@ -6,6 +6,6 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/MaxproGlitcher/-Snowf
 ```
 # My Code its Open Source !!!
 
-# Key for to enable Z
+# Key for to enable : Z
 
-# Key to disable X
+# Key to disable : X
