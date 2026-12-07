@@ -9,7 +9,7 @@ end
 local UserInputService = game:GetService("UserInputService")
 
 local snowPart = Instance.new("Part")
-snowPart.Name = "SnowEmitter"
+snowPart.Name = "Snowflake"
 snowPart.Size = Vector3.new(400, 1, 400)
 snowPart.Position = Vector3.new(0, 60, 0)
 snowPart.Anchored = true
