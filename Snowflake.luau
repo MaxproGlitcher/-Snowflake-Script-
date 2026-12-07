@@ -1,47 +1,62 @@
 local baseplate = workspace:FindFirstChild("Baseplate")
 if baseplate then
-    baseplate.BrickColor = BrickColor.new("Institutional white")
-    baseplate.Material = Enum.Material.Snow
+    pcall(function()
+        baseplate.BrickColor = BrickColor.new("Institutional white")
+        baseplate.Material = Enum.Material.Snow
+    end)
 end
 
+local UserInputService = game:GetService("UserInputService")
 
--- Beaucoup plus de neige + loop massif
+local snowPart = Instance.new("Part")
+snowPart.Name = "SnowEmitter"
+snowPart.Size = Vector3.new(400, 1, 400)
+snowPart.Position = Vector3.new(0, 60, 0)
+snowPart.Anchored = true
+snowPart.CanCollide = false
+snowPart.Transparency = 1
+snowPart.Parent = workspace
 
-local TweenService = game:GetService("TweenService")
-local RunService = game:GetService("RunService")
-local Debris = game:GetService("Debris")
+local emitter = Instance.new("ParticleEmitter")
+emitter.Texture = "rbxassetid://118641183"
+emitter.Rate = 200
+emitter.Lifetime = NumberRange.new(5, 8)
+emitter.Speed = NumberRange.new(5, 12)
+emitter.SpreadAngle = Vector2.new(20, 20)
+emitter.Rotation = NumberRange.new(0, 360)
+emitter.RotSpeed = NumberRange.new(-50, 50)
+emitter.Size = NumberSequence.new({
+    NumberSequenceKeypoint.new(0, 1.8),
+    NumberSequenceKeypoint.new(1, 0.8)
+})
+emitter.Transparency = NumberSequence.new({
+    NumberSequenceKeypoint.new(0, 0.15),
+    NumberSequenceKeypoint.new(0.7, 0.35),
+    NumberSequenceKeypoint.new(1, 1)
+})
+emitter.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+emitter.LightEmission = 0
+emitter.Acceleration = Vector3.new(0, -25, 0)
+emitter.Enabled = true
+emitter.Parent = snowPart
 
-local snowflakeTexture = "rbxassetid://412284862"
-
-local function createSnowflake()
-    local s = Instance.new("Part")
-    s.Size = Vector3.new(0.2, 0.2, 0.2)
-    s.Anchored = true
-    s.CanCollide = false
-    s.Transparency = 0.5
-    s.BrickColor = BrickColor.new("White")
-
-    local d = Instance.new("Decal")
-    d.Texture = snowflakeTexture
-    d.Face = Enum.NormalId.Top
-    d.Parent = s
-
-    s.Position = Vector3.new(math.random(-200, 200), 100, math.random(-200, 200))
-    s.Parent = workspace
-
-    TweenService:Create(s, TweenInfo.new(6), {
-        Position = Vector3.new(s.Position.X, -10, s.Position.Z)
-    }):Play()
-
-    Debris:AddItem(s, 12)
-end
-
--- Spawning massif Neige 
-task.spawn(function()
-    while true do
-        for i = 1, 30 do
-            createSnowflake()
-        end
-        task.wait(0.1)
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if input.KeyCode == Enum.KeyCode.X then
+        pcall(function()
+            emitter.Enabled = false
+            if baseplate then
+                baseplate.BrickColor = BrickColor.new("Medium stone grey")
+                baseplate.Material = Enum.Material.Plastic
+            end
+        end)
+    elseif input.KeyCode == Enum.KeyCode.Z then
+        pcall(function()
+            emitter.Enabled = true
+            if baseplate then
+                baseplate.BrickColor = BrickColor.new("Institutional white")
+                baseplate.Material = Enum.Material.Snow
+            end
+        end)
     end
 end)
